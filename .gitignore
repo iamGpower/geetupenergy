@@ -1,0 +1,24 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+*.swp
+
+# Secrets (never publish these)
+.env
+*.key
+
+# Large or private source files
+originals/
+*.psd
+*.ai
+*.zip
+
+# Private documents (example)
+documents/private/
+
+# Dependencies, if you ever use npm
+node_modules/

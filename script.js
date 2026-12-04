@@ -4,10 +4,20 @@ const menu = document.querySelector('nav ul');
 if (btn) btn.addEventListener('click', () => menu.classList.toggle('open'));
 
 // Fallback for missing images (shows a neutral placeholder)
+// const ph = "data:image/svg+xml;utf8," + encodeURIComponent(
+//  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#e5e7eb'/><text x='50%' y='50%' fill='#9ca3af' font-family='Arial' font-size='28' text-anchor='middle'>Add HD image here</text></svg>");
+// document.querySelectorAll('img').forEach(img => {
+//   img.addEventListener('error', () => { img.src = ph; }, { once: true });
+// });
+// Fallback for missing images
 const ph = "data:image/svg+xml;utf8," + encodeURIComponent(
  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#e5e7eb'/><text x='50%' y='50%' fill='#9ca3af' font-family='Arial' font-size='28' text-anchor='middle'>Add HD image here</text></svg>");
 document.querySelectorAll('img').forEach(img => {
-  img.addEventListener('error', () => { img.src = ph; }, { once: true });
+  img.addEventListener('error', () => {
+    const cert = img.closest('.cert');
+    if (cert) { cert.classList.add('no-logo'); return; }
+    img.src = ph;
+  }, { once: true });
 });
 
 // Product filters

@@ -6,6 +6,12 @@ Desktop.ini
 # Editor files
 .vscode/
 *.swp
+*.
+*.webp:Zone.Identifier
+*.svg:Zone.Identifier
+*.png:Zone.Identifier
+*.jpeg:Zone.Identifier
+*.jpg:Zone.Identifier
 
 # Secrets (never publish these)
 .env
